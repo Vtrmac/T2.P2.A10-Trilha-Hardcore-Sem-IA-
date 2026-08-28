@@ -1,15 +1,17 @@
-import Voo from './Voo.js';
-import Aeroporto from './Aeroporto.js';
 
-let aeroportoCWB = new Aeroporto("Afonso Pena");
+import TorreDeControle from "Torre.js";
 
-let voo1 = new Voo("G3-100", "São Paulo");
-let voo2 = new Voo("LA-200", "Rio de Janeiro");
 
-// Testando o Desafio 1
-aeroportoCWB.adicionarVooNoRadar(voo1);
-aeroportoCWB.adicionarVooNoRadar(voo2);
+const torreGeral = new TorreDeControle();
+const torreEmergencia = new TorreDeControle();
 
-// Testando o Desafio 2
-let vooAchado = aeroportoCWB.buscarVoo("LA-200");
-console.log(vooAchado); // Tem que mostrar os dados do voo do Rio de Janeiro!
+console.log("As torres são idênticas?", torreGeral === torreEmergencia); // Deve imprimir: true
+
+
+document.getElementById("btnPousoGeral")?.addEventListener("click", () => {
+    console.log(torreGeral.autorizarPouso("G3-100"));
+});
+
+document.getElementById("btnPousoEmergencia")?.addEventListener("click", () => {
+    console.log(torreEmergencia.autorizarPouso("AZ-999"));
+});
